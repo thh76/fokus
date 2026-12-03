@@ -1,10 +1,15 @@
 import { Pressable, StyleSheet, Text } from "react-native";
 
-export const FokusButton = ({ title, onPress, icon }) => {
+export const FokusButton = ({ title, onPress, icon, outline }) => {
   return (
-    <Pressable style={styles.button} onPress={onPress}>
+    <Pressable
+      style={[styles.button, outline && styles.buttonOutline]}
+      onPress={onPress}
+    >
       {icon}
-      <Text style={styles.buttonText}>
+      <Text
+        style={[styles.buttonText, outline && styles.textOutline]}
+      >
         {title}
       </Text>
     </Pressable>
@@ -20,10 +25,21 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     gap: 12,
+    paddingTop: 12,
+    paddingBottom: 12,
+  },
+  buttonOutline: {
+    backgroundColor: '#021123',
+    borderWidth: 2,
+    borderColor: '#B872FF',
+    borderStyle: 'solid',
   },
   buttonText: {
     textAlign: 'center',
     color: '#021123',
     fontSize: 18,
+  },
+  textOutline: {
+    color: '#B872FF',
   },
 });

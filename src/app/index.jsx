@@ -1,5 +1,6 @@
 import { useRouter } from "expo-router";
 import { Image, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { FokusButton } from "../../components/FokusButton";
 
 export default function Index() {
@@ -7,7 +8,7 @@ export default function Index() {
   const router  = useRouter();
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <Image
         source={require('../../assets/images/logo-fokus.png')}
       />
@@ -35,7 +36,7 @@ export default function Index() {
           Desenvolvido por Alura.
         </Text>
       </View>
-    </View>
+    </SafeAreaView>
   )
 }
 
